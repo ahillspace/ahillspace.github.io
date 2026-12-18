@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TADX | ahillspace</title>
+  <meta name="description" content="A command-line tool for managing Tableau workbooks and data sources, with built-in guidance for coding agents.">
+  <link rel="icon" type="image/svg+xml" href="../../assets/mark.svg">
+  <link rel="preload" as="font" type="font/woff2" href="../../assets/newsreader.woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/style.css">
+<link rel="canonical" href="https://ahillspace.github.io/projects/tadx/">
+<meta name="content-revision" content="9a970cc24096fc2f8e7208154b708c627e77c8955e7936d780647b361698f4ba">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ahillspace.github.io/projects/tadx/">
+<meta property="og:title" content="TADX">
+<meta property="og:description" content="A command-line tool for managing Tableau workbooks and data sources, with built-in guidance for coding agents.">
+<meta property="og:image" content="https://ahillspace.github.io/assets/shared/portrait.webp">
+<link rel="alternate" type="application/rss+xml" title="Writing by Andrew Hill" href="../../feed.xml">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead wrap">
+    <a class="wordmark" href="../../" aria-label="ahillspace home">
+    <img src="../../assets/mark.svg" alt="" width="44" height="33">ahillspace
+  </a>
+    <nav aria-label="Main navigation">
+      <a href="../../#projects">Projects</a>
+      <a href="../../#writing">Writing</a>
+      <a href="../../#about">About</a>
+      <a class="profile" href="https://github.com/ahillspace">GitHub <svg class="arrow out" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75">
+    <path d="M3 12h17m-7-7 7 7-7 7"/>
+  </svg></a>
+      <a class="profile" href="https://www.linkedin.com/in/tableau-andrew-hill/">LinkedIn <svg class="arrow out" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75">
+    <path d="M3 12h17m-7-7 7 7-7 7"/>
+  </svg></a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <article class="reader wrap">
+      <a class="back" href="../../#projects"><svg class="arrow left" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75">
+    <path d="M3 12h17m-7-7 7 7-7 7"/>
+  </svg> All projects</a>
+      <h1>TADX</h1>
+      <p class="summary">A command-line tool for managing Tableau workbooks and data sources, with built-in guidance for coding agents.</p>
+      <div class="contacts"><a href="https://tadx.net/">Visit TADX <svg class="arrow out" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75">
+    <path d="M3 12h17m-7-7 7 7-7 7"/>
+  </svg></a>
+        <a href="https://github.com/ahillspace/tadx">View on GitHub <svg class="arrow out" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75">
+    <path d="M3 12h17m-7-7 7 7-7 7"/>
+  </svg></a>
+      </div>
+      <div class="prose"><p>TADX connects to Tableau Cloud and Tableau Server.
+Your Tableau permissions apply whether you run a command yourself or ask a coding agent to run it for you.</p>
+<h2>Find a workbook</h2>
+<p>Once you’ve connected a site under the name <code>dev</code>, this command searches it for workbooks matching “revenue”.</p>
+<pre><code class="language-sh">tadx search revenue --env dev --type workbook
+</code></pre>
+<p>The results include the project path and workbook ID.
+That’s useful when several projects have a workbook with the same name.
+You can use the ID to download the right copy and inspect its data sources.</p>
+<p>When you’re ready to publish changes, add <code>--preview</code> to the publish command to check which workbook you’d replace.</p>
+<p><a href="https://tadx.net/">Install TADX</a> or <a href="https://github.com/ahillspace/tadx#first-steps">connect your first site</a>.</p>
+<p>I maintain TADX independently of Tableau and Salesforce.</p>
+</div>
+    </article></main>
+  <footer class="wrap">
+    <a class="wordmark" href="../../" aria-label="ahillspace home">
+    <img src="../../assets/mark.svg" alt="" width="44" height="33">ahillspace
+  </a>
+    <p>Independent projects by Andrew Hill.</p>
+    <a href="../../feed.xml">RSS</a>
+    <a href="#top">Back to top <svg class="arrow up" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75">
+    <path d="M3 12h17m-7-7 7 7-7 7"/>
+  </svg></a>
+  </footer>
+</body>
+</html>

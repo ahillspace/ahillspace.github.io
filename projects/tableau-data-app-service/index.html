@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tableau Data App Service | ahillspace</title>
+  <meta name="description" content="A Tableau Data App can call the Slack or GitHub API through this service. Credentials stay on your server.">
+  <link rel="icon" type="image/svg+xml" href="../../assets/mark.svg">
+  <link rel="preload" as="font" type="font/woff2" href="../../assets/newsreader.woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/style.css">
+<link rel="canonical" href="https://ahillspace.github.io/projects/tableau-data-app-service/">
+<meta name="content-revision" content="0abd22f2ce177dff00d1d16a45525e3951c2508e0115aa373f676b9fbbee4756">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ahillspace.github.io/projects/tableau-data-app-service/">
+<meta property="og:title" content="Tableau Data App Service">
+<meta property="og:description" content="A Tableau Data App can call the Slack or GitHub API through this service. Credentials stay on your server.">
+<meta property="og:image" content="https://ahillspace.github.io/assets/shared/portrait.webp">
+<link rel="alternate" type="application/rss+xml" title="Writing by Andrew Hill" href="../../feed.xml">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead wrap">
+    <a class="wordmark" href="../../" aria-label="ahillspace home">
+    <img src="../../assets/mark.svg" alt="" width="44" height="33">ahillspace
+  </a>
+    <nav aria-label="Main navigation">
+      <a href="../../#projects">Projects</a>
+      <a href="../../#writing">Writing</a>
+      <a href="../../#about">About</a>
+      <a class="profile" href="https://github.com/ahillspace">GitHub <svg class="arrow out" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75">
+    <path d="M3 12h17m-7-7 7 7-7 7"/>
+  </svg></a>
+      <a class="profile" href="https://www.linkedin.com/in/tableau-andrew-hill/">LinkedIn <svg class="arrow out" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75">
+    <path d="M3 12h17m-7-7 7 7-7 7"/>
+  </svg></a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <article class="reader wrap">
+      <a class="back" href="../../#projects"><svg class="arrow left" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75">
+    <path d="M3 12h17m-7-7 7 7-7 7"/>
+  </svg> All projects</a>
+      <h1>Tableau Data App Service</h1>
+      <p class="summary">A Tableau Data App can call the Slack or GitHub API through this service. Credentials stay on your server.</p>
+      <div class="contacts">
+        <a href="https://github.com/ahillspace/tableau-data-app-service">View on GitHub <svg class="arrow out" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75">
+    <path d="M3 12h17m-7-7 7 7-7 7"/>
+  </svg></a>
+      </div>
+      <div class="prose"><p>An administrator sets up the connection to the API.
+The person using the Data App signs in with Tableau.
+Your app chooses the API endpoint and the fields it needs, and the service sends the request on the user’s behalf.</p>
+<h2>Slack</h2>
+<p>The <a href="https://github.com/ahillspace/tableau-data-app-service/tree/main/examples/slack">Slack example</a> can post a message as a shared bot or as the person viewing the dashboard.
+The only difference in the app’s code is which connection it asks the service to use.</p>
+<h2>GitHub</h2>
+<p>The <a href="https://github.com/ahillspace/tableau-data-app-service/tree/main/examples/github">GitHub example</a> lists a repository’s pull requests.
+Select one to see which checks passed or failed on the latest commit.</p>
+<p>I’ve tested the Slack integration in a live workspace.
+The <a href="https://github.com/ahillspace/tableau-data-app-service/blob/main/docs/verification.md">verification notes</a> list the tests for each provider.</p>
+</div>
+    </article></main>
+  <footer class="wrap">
+    <a class="wordmark" href="../../" aria-label="ahillspace home">
+    <img src="../../assets/mark.svg" alt="" width="44" height="33">ahillspace
+  </a>
+    <p>Independent projects by Andrew Hill.</p>
+    <a href="../../feed.xml">RSS</a>
+    <a href="#top">Back to top <svg class="arrow up" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75">
+    <path d="M3 12h17m-7-7 7 7-7 7"/>
+  </svg></a>
+  </footer>
+</body>
+</html>
