@@ -3,72 +3,188 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tableau Data App Service | ahillspace</title>
-  <meta name="description" content="A Tableau Data App can call the Slack or GitHub API through this service. Credentials stay on your server.">
-  <link rel="icon" type="image/svg+xml" href="../../assets/mark.svg">
-  <link rel="preload" as="font" type="font/woff2" href="../../assets/newsreader.woff2" crossorigin>
-  <link rel="stylesheet" href="../../assets/style.css">
+  <title>Tableau Data App Service | Hosting backend services for Tableau Data Apps</title>
+  <meta name="description" content="Host the backend for your Tableau Data Apps, from database storage to background jobs and API connections.">
+  <link rel="icon" href="../../assets/tdas/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/tdas/barlow-condensed.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/product-base.css">
+  <link rel="stylesheet" href="../../assets/tdas/style.css">
+  <script defer src="../../assets/product-base.js"></script>
+  <script defer src="../../assets/tdas/site.js"></script>
 <link rel="canonical" href="https://ahillspace.com/projects/tableau-data-app-service/">
-<meta name="content-revision" content="0abd22f2ce177dff00d1d16a45525e3951c2508e0115aa373f676b9fbbee4756">
-<meta property="og:type" content="article">
+<meta name="content-revision" content="b4d437ec303375a2d586ba259b711f3908bffda1201976d9224f4a711f9fc561">
+<meta property="og:type" content="website">
 <meta property="og:url" content="https://ahillspace.com/projects/tableau-data-app-service/">
 <meta property="og:title" content="Tableau Data App Service">
-<meta property="og:description" content="A Tableau Data App can call the Slack or GitHub API through this service. Credentials stay on your server.">
-<meta property="og:image" content="https://ahillspace.com/assets/shared/portrait.webp">
+<meta property="og:description" content="Host the backend for your Tableau Data Apps, from database storage to background jobs and API connections.">
+<meta property="og:image" content="https://ahillspace.com/assets/tdas/module.webp">
 <link rel="alternate" type="application/rss+xml" title="Writing by Andrew Hill" href="../../feed.xml">
 </head>
 <body id="top">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="masthead wrap">
-    <a class="wordmark" href="../../" aria-label="ahillspace home">
-    <img src="../../assets/mark.svg" alt="" width="44" height="33">ahillspace
-  </a>
-    <nav aria-label="Main navigation">
-      <a href="../../#projects">Projects</a>
-      <a href="../../#writing">Writing</a>
-      <a href="../../#about">About</a>
-      <a class="profile" href="https://github.com/ahillspace">GitHub <svg class="arrow out" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75">
-    <path d="M3 12h17m-7-7 7 7-7 7"/>
-  </svg></a>
-      <a class="profile" href="https://www.linkedin.com/in/tableau-andrew-hill/">LinkedIn <svg class="arrow out" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75">
-    <path d="M3 12h17m-7-7 7 7-7 7"/>
-  </svg></a>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar">
+    <div class="container">
+      <a class="brand" href="#top" aria-label="TDAS home"><img width="40" height="40" src="../../assets/tdas/mark.svg" alt="">TDAS</a>
+      <nav aria-label="Product">
+      <div class="wide"><a href="#services">Services</a><a href="#deploy">Deployment</a><a href="#examples">Examples</a><a href="https://github.com/ahillspace/tableau-data-app-service/blob/main/docs/README.md">Documentation</a></div>
+      <details class="compact">
+        <summary aria-label="Navigation menu"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></summary>
+        <div class="links"><a href="#services">Services</a><a href="#deploy">Deployment</a><a href="#examples">Examples</a><a href="https://github.com/ahillspace/tableau-data-app-service/blob/main/docs/README.md">Documentation</a></div>
+      </details>
     </nav>
+      <a class="source" href="https://github.com/ahillspace/tableau-data-app-service" aria-label="View on GitHub"><img src="../../assets/github.svg" width="21" height="21" alt=""><span>GitHub</span></a>
+    </div>
   </header>
   <main id="main" tabindex="-1">
-    <article class="reader wrap">
-      <a class="back" href="../../#projects"><svg class="arrow left" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75">
-    <path d="M3 12h17m-7-7 7 7-7 7"/>
-  </svg> All projects</a>
-      <h1>Tableau Data App Service</h1>
-      <p class="summary">A Tableau Data App can call the Slack or GitHub API through this service. Credentials stay on your server.</p>
-      <div class="contacts">
-        <a href="https://github.com/ahillspace/tableau-data-app-service">View on GitHub <svg class="arrow out" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75">
-    <path d="M3 12h17m-7-7 7 7-7 7"/>
-  </svg></a>
+    <section class="hero" aria-labelledby="name">
+      <div class="poster">
+        <img src="../../assets/tdas/module.webp" width="1536" height="1024" alt="" fetchpriority="high">
       </div>
-      <div class="prose"><p>An administrator sets up the connection to the API.
-The person using the Data App signs in with Tableau.
-Your app chooses the API endpoint and the fields it needs, and the service sends the request on the user’s behalf.</p>
-<h2>Slack</h2>
-<p>The <a href="https://github.com/ahillspace/tableau-data-app-service/tree/main/examples/slack">Slack example</a> can post a message as a shared bot or as the person viewing the dashboard.
-The only difference in the app’s code is which connection it asks the service to use.</p>
-<h2>GitHub</h2>
-<p>The <a href="https://github.com/ahillspace/tableau-data-app-service/tree/main/examples/github">GitHub example</a> lists a repository’s pull requests.
-Select one to see which checks passed or failed on the latest commit.</p>
-<p>I’ve tested the Slack integration in a live workspace.
-The <a href="https://github.com/ahillspace/tableau-data-app-service/blob/main/docs/verification.md">verification notes</a> list the tests for each provider.</p>
-</div>
-    </article></main>
-  <footer class="wrap">
-    <a class="wordmark" href="../../" aria-label="ahillspace home">
-    <img src="../../assets/mark.svg" alt="" width="44" height="33">ahillspace
-  </a>
-    <p>Independent projects by Andrew Hill.</p>
-    <a href="../../feed.xml">RSS</a>
-    <a href="#top">Back to top <svg class="arrow up" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75">
-    <path d="M3 12h17m-7-7 7 7-7 7"/>
-  </svg></a>
+      <div class="container">
+        <div class="intro">
+          <h1 id="name">Tableau Data<br>App Service</h1>
+          <p>Open-source software for hosting the backend of your Tableau Data Apps.</p>
+          <div class="actions">
+            <a href="#deploy" class="primary">Deployment guide <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+            <a href="#services">Service map</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="black" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <h2 id="services-title">Service map</h2>
+        <div class="rack">
+          <svg class="diagram" viewBox="0 0 660 412" aria-hidden="true">
+    <path d="M100 206H211" stroke="currentColor" stroke-width="2"/>
+    <rect x="211" y="134" width="137" height="144" rx="5" class="unit"/>
+    <g fill="currentColor">
+      <rect x="12" y="161" width="75" height="57" rx="3" stroke="currentColor" stroke-width="3" fill="none"/>
+      <path d="M12 172H87M26 207V191M39 207V185M52 207V196M65 207V182" stroke="currentColor" stroke-width="5"/>
+      <text x="50" y="254" text-anchor="middle">Data App</text>
+      <text x="280" y="252" text-anchor="middle">TDAS</text>
+    </g>
+    <image href="../../assets/tdas/mark.svg" width="58" height="50" x="251" y="164"/>
+    <g class="branch">
+      <path d="M348 170H388V42H490" stroke="currentColor" fill="none" stroke-width="2"/>
+      <path class="trace" d="M348 170H388V42H490" pathLength="1" stroke="currentColor" fill="none" stroke-width="4"/>
+      <circle cx="490" cy="42" r="5" fill="currentColor"/>
+      <text x="510" y="49">External API</text>
+    </g><g class="branch">
+      <path d="M348 188H406V124H490" stroke="currentColor" fill="none" stroke-width="2"/>
+      <path class="trace" d="M348 188H406V124H490" pathLength="1" stroke="currentColor" fill="none" stroke-width="4"/>
+      <circle cx="490" cy="124" r="5" fill="currentColor"/>
+      <text x="510" y="131">PostgreSQL</text>
+    </g><g class="branch">
+      <path d="M348 206H490" stroke="currentColor" fill="none" stroke-width="2"/>
+      <path class="trace" d="M348 206H490" pathLength="1" stroke="currentColor" fill="none" stroke-width="4"/>
+      <circle cx="490" cy="206" r="5" fill="currentColor"/>
+      <text x="510" y="213">File store</text>
+    </g><g class="branch">
+      <path d="M348 224H406V288H490" stroke="currentColor" fill="none" stroke-width="2"/>
+      <path class="trace" d="M348 224H406V288H490" pathLength="1" stroke="currentColor" fill="none" stroke-width="4"/>
+      <circle cx="490" cy="288" r="5" fill="currentColor"/>
+      <text x="510" y="295">Worker</text>
+    </g><g class="branch">
+      <path d="M348 242H388V370H490" stroke="currentColor" fill="none" stroke-width="2"/>
+      <path class="trace" d="M348 242H388V370H490" pathLength="1" stroke="currentColor" fill="none" stroke-width="4"/>
+      <circle cx="490" cy="370" r="5" fill="currentColor"/>
+      <text x="510" y="377">Redis</text>
+    </g>
+  </svg>
+          <div class="selector">
+
+              <details name="service" open>
+                <summary>API connections <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></summary>
+                <div>
+                  <p>An administrator sets up the connection. The viewer signs in with Tableau. Your app chooses the endpoint and fields. TDAS keeps provider credentials on the server.</p>
+                  <a href="https://github.com/ahillspace/tableau-data-app-service/blob/main/docs/presets.md">API connections guide</a>
+                </div>
+              </details>
+              <details name="service">
+                <summary>Relational storage <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></summary>
+                <div>
+                  <p>Save app data in a dedicated PostgreSQL database. Each workspace gets its own schema.</p>
+                  <a href="https://github.com/ahillspace/tableau-data-app-service/blob/main/docs/storage.md">Relational storage guide</a>
+                </div>
+              </details>
+              <details name="service">
+                <summary>Files <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></summary>
+                <div>
+                  <p>Enable storage first, then attach an S3-compatible bucket, a Google Cloud Storage bucket or a persistent directory.</p>
+                  <a href="https://github.com/ahillspace/tableau-data-app-service/blob/main/docs/files.md">Files guide</a>
+                </div>
+              </details>
+              <details name="service">
+                <summary>Background jobs <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></summary>
+                <div>
+                  <p>Register a handler for work that takes time. The worker can finish a job after the viewer closes the dashboard.</p>
+                  <a href="https://github.com/ahillspace/tableau-data-app-service/blob/main/docs/jobs.md">Background jobs guide</a>
+                </div>
+              </details>
+              <details name="service">
+                <summary>Live events <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></summary>
+                <div>
+                  <p>Stream updates from a provider to an open Data App. Events are optional and require Redis 7 or later.</p>
+                  <a href="https://github.com/ahillspace/tableau-data-app-service/blob/main/docs/events-sdk.md">Live events guide</a>
+                </div>
+              </details>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="container deployment" id="deploy" aria-labelledby="deploy-title">
+      <div>
+        <h2 id="deploy-title">Deploy TDAS</h2>
+        <dl>
+          <div><dt>Runtime</dt><dd>Node 26.13 or later in 26.x</dd></div>
+          <div><dt>Database</dt><dd>PostgreSQL 16+ over TLS</dd></div>
+          <div><dt>Public URL</dt><dd>HTTPS</dd></div>
+        </dl>
+        <div class="actions">
+          <a href="https://github.com/ahillspace/tableau-data-app-service/blob/main/docs/running.md" class="primary">Installation guide <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          <a href="https://github.com/ahillspace/tableau-data-app-service/blob/main/docs/heroku.md">Heroku setup</a>
+        </div>
+      </div>
+      <ol>
+        <li>
+          <h3>Build from source</h3>
+          <div class="terminal">
+            <pre tabindex="0" aria-label="Build commands"><code><span class="clone">git clone https://github.com/ahillspace/tableau-data-app-service.git</span>
+cd tableau-data-app-service
+npm ci
+npm run build</code></pre>
+            <button class="copy" type="button" hidden><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h11v12H9zM4 15V3h11"/></svg> <span aria-live="polite">Copy commands</span></button>
+          </div>
+        </li>
+        <li>
+          <h3>Connect your Tableau Cloud site</h3>
+          <p>Set the <a href="https://github.com/ahillspace/tableau-data-app-service/blob/main/docs/operations.md#configuration">environment variables</a>. Identify your site and first operator in the <a href="https://github.com/ahillspace/tableau-data-app-service/blob/main/docs/running.md#configure">bootstrap file</a>.</p>
+        </li>
+        <li>
+          <h3>Start the service</h3>
+          <p>Run the migration once, then set your <a href="https://github.com/ahillspace/tableau-data-app-service/blob/main/docs/identity.md#activate-or-roll-back-a-policy">access policy</a>. Start the API and worker as separate processes.</p>
+        </li>
+      </ol>
+    </section>
+    <section class="examples" id="examples" aria-labelledby="examples-title">
+      <div class="container">
+        <h2 id="examples-title">Data Apps built with TDAS</h2>
+        <a href="https://github.com/ahillspace/tableau-data-app-service/tree/main/examples/slack"><h3>Slack</h3><span>Post a message as a shared bot or as the person viewing the dashboard.</span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        <a href="https://github.com/ahillspace/tableau-data-app-service/tree/main/examples/github"><h3>GitHub</h3><span>Pick a pull request and see which checks failed on the latest commit.</span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        <p>Andrew Hill tested Slack in a live workspace. See <a href="https://github.com/ahillspace/tableau-data-app-service/blob/main/docs/verification.md">verification notes</a> for other providers.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="black">
+    <div class="container">
+      <a class="brand" href="#top" aria-label="TDAS home"><img width="40" height="40" src="../../assets/tdas/mark.svg" alt="">TDAS</a>
+      <a href="https://github.com/ahillspace/tableau-data-app-service/blob/main/docs/README.md">Documentation</a>
+      <a href="https://github.com/ahillspace/tableau-data-app-service/issues">Issues</a>
+      <a href="https://github.com/ahillspace/tableau-data-app-service/blob/main/LICENSE">Apache 2.0</a>
+      <a href="../../#projects">ahillspace</a>
+      <p>Andrew Hill maintains TDAS independently of Tableau and Salesforce.</p>
+    </div>
   </footer>
 </body>
 </html>

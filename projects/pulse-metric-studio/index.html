@@ -3,75 +3,120 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pulse Metric Studio | ahillspace</title>
+  <title>Pulse Metric Studio | Editing Tableau Pulse metrics</title>
   <meta name="description" content="Edit multiple Tableau Pulse metric definitions in one table and publish them together from your desktop.">
-  <link rel="icon" type="image/svg+xml" href="../../assets/mark.svg">
-  <link rel="preload" as="font" type="font/woff2" href="../../assets/newsreader.woff2" crossorigin>
-  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="icon" href="../../assets/pulse/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/pulse/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/product-base.css">
+  <link rel="stylesheet" href="../../assets/pulse/style.css">
+  <script defer src="../../assets/product-base.js"></script>
+  <script defer src="../../assets/pulse/site.js"></script>
 <link rel="canonical" href="https://ahillspace.com/projects/pulse-metric-studio/">
 <meta name="content-revision" content="c60f13284e376dd0cb0d177517b74c2a7aebc8af6e7ea6a560c963264bf4fa68">
-<meta property="og:type" content="article">
+<meta property="og:type" content="website">
 <meta property="og:url" content="https://ahillspace.com/projects/pulse-metric-studio/">
 <meta property="og:title" content="Pulse Metric Studio">
 <meta property="og:description" content="Edit multiple Tableau Pulse metric definitions in one table and publish them together from your desktop.">
-<meta property="og:image" content="https://ahillspace.com/assets/shared/portrait.webp">
+<meta property="og:image" content="https://ahillspace.com/assets/pulse/glass.webp">
 <link rel="alternate" type="application/rss+xml" title="Writing by Andrew Hill" href="../../feed.xml">
 </head>
 <body id="top">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="masthead wrap">
-    <a class="wordmark" href="../../" aria-label="ahillspace home">
-    <img src="../../assets/mark.svg" alt="" width="44" height="33">ahillspace
-  </a>
-    <nav aria-label="Main navigation">
-      <a href="../../#projects">Projects</a>
-      <a href="../../#writing">Writing</a>
-      <a href="../../#about">About</a>
-      <a class="profile" href="https://github.com/ahillspace">GitHub <svg class="arrow out" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75">
-    <path d="M3 12h17m-7-7 7 7-7 7"/>
-  </svg></a>
-      <a class="profile" href="https://www.linkedin.com/in/tableau-andrew-hill/">LinkedIn <svg class="arrow out" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75">
-    <path d="M3 12h17m-7-7 7 7-7 7"/>
-  </svg></a>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar container">
+    <a class="brand" href="#top"><img width="42" height="40" src="../../assets/pulse/mark.svg" alt="">Pulse Metric Studio</a>
+    <nav aria-label="Product">
+      <div class="wide"><a href="#tour">Product tour</a><a href="#questions">Questions</a><a href="#download">Download</a></div>
+      <details class="compact">
+        <summary aria-label="Navigation menu"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></summary>
+        <div class="links"><a href="#tour">Product tour</a><a href="#questions">Questions</a><a href="#download">Download</a></div>
+      </details>
     </nav>
+    <a class="source" href="https://github.com/ahillspace/pulse-metric-studio" aria-label="View on GitHub"><img src="../../assets/github.svg" width="21" height="21" alt=""><span>GitHub</span></a>
   </header>
   <main id="main" tabindex="-1">
-    <article class="reader wrap">
-      <a class="back" href="../../#projects"><svg class="arrow left" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75">
-    <path d="M3 12h17m-7-7 7 7-7 7"/>
-  </svg> All projects</a>
-      <h1>Pulse Metric Studio</h1>
-      <p class="summary">Edit multiple Tableau Pulse metric definitions in one table and publish them together from your desktop.</p>
-      <div class="contacts">
-        <a href="https://github.com/ahillspace/pulse-metric-studio">View on GitHub <svg class="arrow out" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75">
-    <path d="M3 12h17m-7-7 7 7-7 7"/>
-  </svg></a>
+    <section class="hero" aria-labelledby="promise">
+      <div class="container">
+        <div class="glass">
+          <img src="../../assets/pulse/glass.webp" width="1536" height="1024" alt="" fetchpriority="high">
+        </div>
+        <div class="offer">
+          <h1 id="promise">Edit Tableau Pulse metrics in bulk.</h1>
+          <p class="lead">Review definitions on your desktop, then publish them together to Tableau Cloud.</p>
+          <div class="actions">
+            <a class="primary" href="#download"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Download free</a>
+            <a class="tour-link" href="#tour"><span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l9 6-9 6z"/></svg></span>Take a tour</a>
+          </div>
+        </div>
       </div>
-      <img class="workspace" src="../../assets/shared/pulse-metric-studio-author.webp"
-        alt="The metric editor in Pulse Metric Studio with measures, date fields, and filters." width="1485" height="878">
-      <div class="prose"><p>Each row in the editor is a metric definition.
-You can compare the measure, date field and filters across rows before you publish to Tableau Cloud.</p>
-<p>Start with a published data source and fill in the table yourself, or ask the AI assistant to draft definitions using fields from that source.
-You can lock individual fields so the assistant leaves them alone.</p>
-<h2>After you publish</h2>
-<p>In Metric Manager, you can create filtered versions of a metric and choose who follows each one.
-For example, a single sales definition can supply a separate metric for each region.</p>
-<p>The Activity tab keeps a receipt for each batch.
-Open the receipt to see what you published or undo that batch.</p>
-<p><a href="https://github.com/ahillspace/pulse-metric-studio#install">Install Pulse Metric Studio for Windows or macOS</a>.</p>
-<p><a href="../../writing/why-i-built-pulse-metric-studio/">Why I built Pulse Metric Studio</a></p>
-<p>I maintain Pulse Metric Studio independently of Tableau and Salesforce.</p>
-</div>
-    </article></main>
-  <footer class="wrap">
-    <a class="wordmark" href="../../" aria-label="ahillspace home">
-    <img src="../../assets/mark.svg" alt="" width="44" height="33">ahillspace
+    </section>
+    <section id="tour" class="tour container" aria-labelledby="tour-title">
+      <h2 id="tour-title">One row per Pulse definition</h2>
+      <div class="workbench">
+        <div class="chapters">
+          <div class="controls" hidden>
+            <button type="button" class="play" aria-label="Play tour"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l9 6-9 6z"/></svg><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6v12m8-12v12"/></svg></button>
+            <div role="group" aria-label="Tour steps">
+              <button type="button" aria-label="1. Set up the measures" aria-pressed="true">1</button><button type="button" aria-label="2. Choose the filters" aria-pressed="false">2</button><button type="button" aria-label="3. Compare time periods" aria-pressed="false">3</button>
+            </div>
+          </div>
+          <div class="captions" aria-live="polite">
+            <div><h3>Set up the measures</h3><p>Choose a published data source. Here, sales, profit and units sold all use Order Date. Only sales and profit use currency.</p></div><div><h3>Choose the filters</h3><p>Select Region, Category and Segment as slicers so people can narrow the results in Pulse. Review the rows and click Publish.</p></div><div><h3>Compare time periods</h3><p>Expand Total Sales in Metric Manager. Here the same definition tracks sales for the month and for the year to date.</p></div>
+          </div>
+        </div>
+        <div class="screens">
+          <a class="screen" href="../../assets/shared/pulse-metric-studio-author.webp" aria-label="Open full-size Author screenshot">
+    <img src="../../assets/shared/pulse-metric-studio-author.webp" width="1485" height="878" alt="Total Sales, Total Profit and Units Sold use the Order Date field. Sales and profit use currency." loading="lazy">
+    <span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg> Author</span>
   </a>
-    <p>Independent projects by Andrew Hill.</p>
-    <a href="../../feed.xml">RSS</a>
-    <a href="#top">Back to top <svg class="arrow up" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75">
-    <path d="M3 12h17m-7-7 7 7-7 7"/>
-  </svg></a>
+          <a class="screen" href="../../assets/pulse/manager.webp" aria-label="Open full-size Metric Manager screenshot">
+    <img src="../../assets/pulse/manager.webp" width="1620" height="825" alt="Total Sales expanded to show year-to-date and month-to-date metrics." loading="lazy">
+    <span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg> Metric Manager</span>
+  </a>
+        </div>
+      </div>
+    </section>
+    <section id="questions" class="questions container" aria-labelledby="questions-title">
+      <div>
+        <h2 id="questions-title">Publishing to Tableau Cloud</h2>
+        <a class="story" href="../../writing/why-i-built-pulse-metric-studio/">Why I built Pulse Metric Studio</a>
+      </div>
+      <div class="answers">
+        <details open>
+          <summary>How do I connect to Tableau? <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></summary>
+          <p>Create a personal access token in Tableau Cloud. In Studio, enter your site URL, token name and secret.</p>
+        </details>
+        <details>
+          <summary>Do I need an AI assistant? <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></summary>
+          <p>No. You can edit every field yourself. If you connect an assistant, tell it who the metrics are for and it can suggest a first draft. Lock any fields you want to keep.</p>
+        </details>
+        <details>
+          <summary>Can I undo a publish? <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></summary>
+          <p>Yes. Open Activity, find the receipt for that batch and choose Undo. Confirm to remove the metrics from that batch.</p>
+        </details>
+        <details>
+          <summary>Can I give each region its own metric? <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></summary>
+          <p>Yes. Add Region as a slicer. In Metric Manager, create a filtered version for each region and choose who follows it. They all use the same definition.</p>
+        </details>
+      </div>
+    </section>
+    <section id="download" aria-labelledby="downloads-title">
+      <div class="container downloads">
+        <div>
+          <h2 id="downloads-title">Download Pulse Metric Studio</h2>
+          <p>Free and open source. Choose a file for a manual install, or use the <a href="https://github.com/ahillspace/pulse-metric-studio#install">install helper</a> to enable update checks.</p>
+        </div>
+        <div>
+          <a class="installer" href="https://github.com/ahillspace/pulse-metric-studio/releases/download/v0.1.10/Pulse-Metric-Studio_0.1.10_x64-setup.exe"><strong>Windows</strong> <span>x64</span> <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a><a class="installer" href="https://github.com/ahillspace/pulse-metric-studio/releases/download/v0.1.10/Pulse-Metric-Studio_0.1.10_aarch64.dmg"><strong>macOS</strong> <span>Apple silicon</span> <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a><a class="installer" href="https://github.com/ahillspace/pulse-metric-studio/releases/download/v0.1.10/Pulse-Metric-Studio_0.1.10_x64.dmg"><strong>macOS</strong> <span>Intel</span> <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+          <div class="release"><span>Version 0.1.10</span><a href="https://github.com/ahillspace/pulse-metric-studio/releases/latest">Latest release on GitHub</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="container">
+    <a class="brand" href="#top"><img width="42" height="40" src="../../assets/pulse/mark.svg" alt="">Pulse Metric Studio</a>
+    <a href="https://github.com/ahillspace/pulse-metric-studio/issues">Report an issue</a>
+    <a href="../../#projects">ahillspace</a>
+    <p>Andrew Hill maintains this project independently of Tableau and Salesforce.</p>
   </footer>
 </body>
 </html>
