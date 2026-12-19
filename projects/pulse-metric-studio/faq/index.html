@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pulse Metric Studio FAQ | AI, data privacy and publishing</title>
+  <meta name="description" content="What the AI assistant sees, how to connect Tableau Cloud, and how to review, publish or undo a batch of Pulse metrics.">
+  <link rel="icon" href="../../../assets/pulse/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../../../assets/pulse/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../assets/product-base.css">
+  <link rel="stylesheet" href="../../../assets/pulse/style.css">
+  <script defer src="../../../assets/product-base.js"></script>
+  <script defer src="../../../assets/pulse/faq.js"></script>
+<link rel="canonical" href="https://ahillspace.com/projects/pulse-metric-studio/faq/">
+<meta name="content-revision" content="88229a31f9dc8cc4e45acf7fcc0de6075c3e65516d925780d3b95eef68e023a7">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ahillspace.com/projects/pulse-metric-studio/faq/">
+<meta property="og:title" content="Pulse Metric Studio FAQ">
+<meta property="og:description" content="What the AI assistant sees, how to connect Tableau Cloud, and how to review, publish or undo a batch of Pulse metrics.">
+<meta property="og:image" content="https://ahillspace.com/assets/pulse/glass.webp">
+<link rel="alternate" type="application/rss+xml" title="Writing by Andrew Hill" href="../../../feed.xml">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar container">
+    <a class="brand" href="../"><img width="42" height="40" src="../../../assets/pulse/mark.svg" alt="">Pulse Metric Studio</a>
+    <nav aria-label="Product">
+      <div class="wide"><a href="../">Overview</a><a href="../#tour">Product tour</a><a href="../#download">Download</a></div>
+      <details class="compact">
+        <summary aria-label="Navigation menu"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></summary>
+        <div class="links"><a href="../">Overview</a><a href="../#tour">Product tour</a><a href="../#download">Download</a></div>
+      </details>
+    </nav>
+    <a class="source" href="https://github.com/ahillspace/pulse-metric-studio" aria-label="View on GitHub"><img src="../../../assets/github.svg" width="21" height="21" alt=""><span>GitHub</span></a>
+  </header>
+  <main id="main" class="faq container" tabindex="-1">
+    <div class="faq-heading">
+      <h1>Frequently asked questions</h1>
+      <div class="glass">
+        <img src="../../../assets/pulse/glass.webp" width="1536" height="1024" alt="">
+      </div>
+    </div>
+    <div class="faq-layout">
+      <aside>
+        <div role="search" hidden>
+          <div class="filter">
+            <label for="query"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Zm-2 5.5 5 5"/></svg><span class="visually-hidden">Search questions and answers</span></label>
+            <input id="query" type="search" placeholder="Search the FAQ" autocomplete="off" aria-controls="topics">
+          </div>
+          <button hidden type="button" class="reset">Clear search</button>
+        </div>
+        <nav aria-label="FAQ topics">
+          <a href="#privacy">AI and data privacy</a><a href="#setup">Getting started</a><a href="#drafts">Drafting metrics</a><a href="#publishing">Publishing</a>
+        </nav>
+      </aside>
+      <div id="topics">
+        <p role="status" class="results"></p>
+        <section id="privacy" aria-labelledby="privacy-title">
+          <h2 id="privacy-title">AI and data privacy</h2>
+          <div class="answers">
+            <details open>
+              <summary>What Tableau data does the LLM see? <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <p>If you don’t connect an AI provider, Studio sends nothing to a language model.</p><p>When you ask for a draft, Studio shares only metadata from your data source, such as field names, data types and formulas. It leaves out the underlying rows.</p><p>The model also sees your current draft and chat, including anything you paste. A local agent can retrieve more data through tools you’ve enabled.</p>
+            </details><details>
+              <summary>Can the assistant see how much we sold? <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <p>The field list tells the model that Sales is a number. It can also show how a calculated field like Profit Margin works. It doesn’t include the amount of any order or your sales totals.</p><p>If you paste a sales figure into chat, that figure becomes part of the conversation.</p>
+            </details><details>
+              <summary>Does running an agent on my computer keep everything on my computer? <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <p>That depends on how you set up the agent. A command-line tool running locally can still send requests to a hosted model.</p><p>For example, if the agent has a tool that can query Tableau, it can fetch rows itself and send the results to its provider. Check which tools and providers the agent can use.</p>
+            </details><details>
+              <summary>Where does Studio keep my credentials? <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <p>Studio stores Tableau tokens and AI provider keys in macOS Keychain or Windows Credential Manager. If you use a command-line agent, that agent handles its own sign-in.</p>
+            </details>
+          </div>
+        </section><section id="setup" aria-labelledby="setup-title">
+          <h2 id="setup-title">Getting started</h2>
+          <div class="answers">
+            <details>
+              <summary>How do I connect to Tableau Cloud? <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <p>Create a personal access token in your Tableau Cloud account settings. Enter the site URL, token name and secret in Studio. Open Author and choose a published data source.</p>
+            </details><details>
+              <summary>Which AI providers can I use? <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <p>Studio supports the Anthropic API, Amazon Bedrock and OpenAI-compatible gateways. You can also use Codex CLI, Claude Code or OpenCode CLI if you have one installed.</p><p>In Assistant settings, choose a provider and model, then select Test connection.</p>
+            </details><details>
+              <summary>Can I build metrics without AI? <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <p>Yes. Skip the assistant setup and open Author. Select your measures and filters, then set the calculation, date field and number format for each measure.</p>
+            </details><details>
+              <summary>What does it cost? <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <p>Pulse Metric Studio is free and open source. You need access to Tableau Cloud. If you use AI, any charges depend on your provider and account.</p>
+            </details><details>
+              <summary>How do I get updates on Windows or Mac? <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <p>The install helper sets up update checks. Studio checks at startup and once a day. If you installed a setup file or disk image by hand, you can run the helper to enable updates.</p>
+            </details>
+          </div>
+        </section><section id="drafts" aria-labelledby="drafts-title">
+          <h2 id="drafts-title">Drafting metrics</h2>
+          <div class="answers">
+            <details>
+              <summary>What should I put in my first prompt? <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <p>Tell the assistant who will use the metrics and what they need to decide. For example, “I’m meeting with our regional sales managers. We’re selling more units, but are we making more money? What should we track?”</p><p>You can also choose Generate draft and let the assistant suggest an audience based on the fields in your data source.</p>
+            </details><details>
+              <summary>How does the assistant choose metrics? <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <p>It uses your request and the fields available in the selected data source. For a sales team, it might suggest summing Sales by Order Date, formatting the result as currency and adding Region as a filter.</p>
+            </details><details>
+              <summary>Can I change just one part of the draft? <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <p>Yes. Try asking “Use Ship Date for Units Sold and leave the other metrics alone.” Review the proposal and choose Apply changes or Discard proposal. You can also edit a cell yourself.</p>
+            </details><details>
+              <summary>Will the assistant remember my manual edits? <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <p>Yes. Studio sends the current draft with each message. If you change a setting by hand, like the calculation for Units Sold, Studio automatically protects that setting from later suggestions.</p>
+            </details><details>
+              <summary>Does applying a suggestion publish anything? <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <p>Apply changes updates your draft. You review the batch separately when you choose Publish.</p><p>If you’ve given a local agent tools that can make changes directly, those actions happen outside Studio’s review and undo process.</p>
+            </details>
+          </div>
+        </section><section id="publishing" aria-labelledby="publishing-title">
+          <h2 id="publishing-title">Publishing</h2>
+          <div class="answers">
+            <details>
+              <summary>Whose Tableau permissions apply when I publish? <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <p>Studio publishes through the Tableau account you connected. That account needs permission to create Pulse metric definitions on the selected data source.</p>
+            </details><details>
+              <summary>Can I give each region its own metric? <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <p>Yes. Add Region as a slicer when you build the definition. In Metric Manager, create a filtered version for each region and choose who follows it. Each version uses the same definition.</p>
+            </details><details>
+              <summary>Do I need separate definitions for monthly and yearly sales? <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <p>No. Create a Total Sales definition, then use Metric Manager to create month-to-date and year-to-date versions of that metric.</p>
+            </details><details>
+              <summary>Can I undo a batch after I publish it? <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <p>Yes. Open Activity and find the receipt for that batch. Review what Studio created, then choose Undo and confirm the removal.</p>
+            </details>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="container">
+    <a class="brand" href="../"><img width="42" height="40" src="../../../assets/pulse/mark.svg" alt="">Pulse Metric Studio</a>
+    <a href="../">Product overview</a>
+    <a href="https://github.com/ahillspace/pulse-metric-studio/issues">Report an issue</a>
+    <a href="../../../#projects">ahillspace</a>
+    <p>Andrew Hill maintains this project independently of Tableau and Salesforce.</p>
+  </footer>
+</body>
+</html>

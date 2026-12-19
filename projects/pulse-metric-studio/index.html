@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pulse Metric Studio | Editing Tableau Pulse metrics</title>
-  <meta name="description" content="Edit multiple Tableau Pulse metric definitions in one table and publish them together from your desktop.">
+  <meta name="description" content="Tell the AI assistant who the metrics are for. Review the Tableau Pulse definitions it suggests and publish them together to Tableau Cloud.">
   <link rel="icon" href="../../assets/pulse/mark.svg" type="image/svg+xml">
   <link rel="preload" href="../../assets/pulse/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../assets/product-base.css">
@@ -12,11 +12,11 @@
   <script defer src="../../assets/product-base.js"></script>
   <script defer src="../../assets/pulse/site.js"></script>
 <link rel="canonical" href="https://ahillspace.com/projects/pulse-metric-studio/">
-<meta name="content-revision" content="c60f13284e376dd0cb0d177517b74c2a7aebc8af6e7ea6a560c963264bf4fa68">
+<meta name="content-revision" content="c2dc7b2a573ac968edc9cc4f35a3b7486eb85340213be9a5082e168e24251808">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ahillspace.com/projects/pulse-metric-studio/">
 <meta property="og:title" content="Pulse Metric Studio">
-<meta property="og:description" content="Edit multiple Tableau Pulse metric definitions in one table and publish them together from your desktop.">
+<meta property="og:description" content="Tell the AI assistant who the metrics are for. Review the Tableau Pulse definitions it suggests and publish them together to Tableau Cloud.">
 <meta property="og:image" content="https://ahillspace.com/assets/pulse/glass.webp">
 <link rel="alternate" type="application/rss+xml" title="Writing by Andrew Hill" href="../../feed.xml">
 </head>
@@ -25,10 +25,10 @@
   <header class="bar container">
     <a class="brand" href="#top"><img width="42" height="40" src="../../assets/pulse/mark.svg" alt="">Pulse Metric Studio</a>
     <nav aria-label="Product">
-      <div class="wide"><a href="#tour">Product tour</a><a href="#questions">Questions</a><a href="#download">Download</a></div>
+      <div class="wide"><a href="#tour">Product tour</a><a href="faq/">FAQ</a><a href="#download">Download</a></div>
       <details class="compact">
         <summary aria-label="Navigation menu"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></summary>
-        <div class="links"><a href="#tour">Product tour</a><a href="#questions">Questions</a><a href="#download">Download</a></div>
+        <div class="links"><a href="#tour">Product tour</a><a href="faq/">FAQ</a><a href="#download">Download</a></div>
       </details>
     </nav>
     <a class="source" href="https://github.com/ahillspace/pulse-metric-studio" aria-label="View on GitHub"><img src="../../assets/github.svg" width="21" height="21" alt=""><span>GitHub</span></a>
@@ -40,8 +40,8 @@
           <img src="../../assets/pulse/glass.webp" width="1536" height="1024" alt="" fetchpriority="high">
         </div>
         <div class="offer">
-          <h1 id="promise">Edit Tableau Pulse metrics in bulk.</h1>
-          <p class="lead">Review definitions on your desktop, then publish them together to Tableau Cloud.</p>
+          <h1 id="promise">Build Tableau Pulse metrics with AI.</h1>
+          <p class="lead">Tell the assistant who needs the metrics. Review its draft on your desktop and publish the whole set to Tableau Cloud.</p>
           <div class="actions">
             <a class="primary" href="#download"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Download free</a>
             <a class="tour-link" href="#tour"><span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l9 6-9 6z"/></svg></span>Take a tour</a>
@@ -50,53 +50,44 @@
       </div>
     </section>
     <section id="tour" class="tour container" aria-labelledby="tour-title">
-      <h2 id="tour-title">One row per Pulse definition</h2>
+      <h2 id="tour-title">How the AI assistant drafts metrics</h2>
       <div class="workbench">
         <div class="chapters">
           <div class="controls" hidden>
             <button type="button" class="play" aria-label="Play tour"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l9 6-9 6z"/></svg><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6v12m8-12v12"/></svg></button>
             <div role="group" aria-label="Tour steps">
-              <button type="button" aria-label="1. Set up the measures" aria-pressed="true">1</button><button type="button" aria-label="2. Choose the filters" aria-pressed="false">2</button><button type="button" aria-label="3. Compare time periods" aria-pressed="false">3</button>
+              <button type="button" aria-label="1. Start with a question" aria-pressed="true">1</button><button type="button" aria-label="2. Review the proposal" aria-pressed="false">2</button><button type="button" aria-label="3. Refine the draft" aria-pressed="false">3</button><button type="button" aria-label="4. Publish to Tableau Cloud" aria-pressed="false">4</button>
             </div>
           </div>
           <div class="captions" aria-live="polite">
-            <div><h3>Set up the measures</h3><p>Choose a published data source. Here, sales, profit and units sold all use Order Date. Only sales and profit use currency.</p></div><div><h3>Choose the filters</h3><p>Select Region, Category and Segment as slicers so people can narrow the results in Pulse. Review the rows and click Publish.</p></div><div><h3>Compare time periods</h3><p>Expand Total Sales in Metric Manager. Here the same definition tracks sales for the month and for the year to date.</p></div>
+            <div><h3>Start with a question</h3><p>Connect an AI provider, pick a published data source and ask the assistant, “I’m meeting with our regional sales managers. We’re selling more units, but are we making more money? What should we track?”</p></div><div><h3>Review the proposal</h3><p>Using fields from the data source, the assistant suggests Units Sold, Total Sales and Total Profit. Check the proposed filters and select Apply changes.</p></div><div><h3>Refine the draft</h3><p>Try a follow-up like “Use Order Date for all three and show profit in dollars.” Studio protects any settings you edit by hand as you go.</p></div><div><h3>Publish to Tableau Cloud</h3><p>Review the definitions and publish them together. In Metric Manager, one sales definition can track sales for the month and the year so far.</p></div>
           </div>
         </div>
         <div class="screens">
-          <a class="screen" href="../../assets/shared/pulse-metric-studio-author.webp" aria-label="Open full-size Author screenshot">
+          <a class="screen" href="../../assets/pulse/assistant.webp">
+    <img src="../../assets/pulse/assistant.webp" width="1040" height="812" alt="The sales managers’ question in the Metric assistant, ready to send." loading="lazy">
+    <span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg> <span class="visually-hidden">Open full-size </span>Example prompt</span>
+  </a><a class="screen" href="../../assets/pulse/proposal.webp">
+    <img src="../../assets/pulse/proposal.webp" width="982" height="790" alt="The assistant proposes three measures and filters for Region, Category and Segment. You can apply the changes or discard the proposal." loading="lazy">
+    <span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg> <span class="visually-hidden">Open full-size </span>Example proposal</span>
+  </a><a class="screen" href="../../assets/shared/pulse-metric-studio-author.webp">
     <img src="../../assets/shared/pulse-metric-studio-author.webp" width="1485" height="878" alt="Total Sales, Total Profit and Units Sold use the Order Date field. Sales and profit use currency." loading="lazy">
-    <span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg> Author</span>
-  </a>
-          <a class="screen" href="../../assets/pulse/manager.webp" aria-label="Open full-size Metric Manager screenshot">
+    <span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg> <span class="visually-hidden">Open full-size </span>Author</span>
+  </a><a class="screen" href="../../assets/pulse/manager.webp">
     <img src="../../assets/pulse/manager.webp" width="1620" height="825" alt="Total Sales expanded to show year-to-date and month-to-date metrics." loading="lazy">
-    <span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg> Metric Manager</span>
+    <span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg> <span class="visually-hidden">Open full-size </span>Metric Manager</span>
   </a>
         </div>
       </div>
     </section>
     <section id="questions" class="questions container" aria-labelledby="questions-title">
-      <div>
-        <h2 id="questions-title">Publishing to Tableau Cloud</h2>
-        <a class="story" href="../../writing/why-i-built-pulse-metric-studio/">Why I built Pulse Metric Studio</a>
-      </div>
-      <div class="answers">
-        <details open>
-          <summary>How do I connect to Tableau? <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></summary>
-          <p>Create a personal access token in Tableau Cloud. In Studio, enter your site URL, token name and secret.</p>
-        </details>
-        <details>
-          <summary>Do I need an AI assistant? <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></summary>
-          <p>No. You can edit every field yourself. If you connect an assistant, tell it who the metrics are for and it can suggest a first draft. Lock any fields you want to keep.</p>
-        </details>
-        <details>
-          <summary>Can I undo a publish? <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></summary>
-          <p>Yes. Open Activity, find the receipt for that batch and choose Undo. Confirm to remove the metrics from that batch.</p>
-        </details>
-        <details>
-          <summary>Can I give each region its own metric? <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></summary>
-          <p>Yes. Add Region as a slicer. In Metric Manager, create a filtered version for each region and choose who follows it. They all use the same definition.</p>
-        </details>
+      <h2 id="questions-title">What Tableau data does the LLM see?</h2>
+      <div class="privacy">
+        <p>If you don’t connect an AI provider, Studio sends nothing to a language model.</p><p>When you ask for a draft, Studio shares only metadata from your data source, such as field names, data types and formulas. It leaves out the underlying rows.</p><p>The model also sees your current draft and chat, including anything you paste. A local agent can retrieve more data through tools you’ve enabled.</p>
+        <div class="related">
+          <a href="faq/">Read the full FAQ</a>
+          <a href="../../writing/why-i-built-pulse-metric-studio/">Why I built Pulse Metric Studio</a>
+        </div>
       </div>
     </section>
     <section id="download" aria-labelledby="downloads-title">
@@ -114,6 +105,7 @@
   </main>
   <footer class="container">
     <a class="brand" href="#top"><img width="42" height="40" src="../../assets/pulse/mark.svg" alt="">Pulse Metric Studio</a>
+    <a href="faq/">FAQ</a>
     <a href="https://github.com/ahillspace/pulse-metric-studio/issues">Report an issue</a>
     <a href="../../#projects">ahillspace</a>
     <p>Andrew Hill maintains this project independently of Tableau and Salesforce.</p>

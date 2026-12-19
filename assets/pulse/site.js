@@ -12,10 +12,9 @@ function show(index) {
   tour.dataset.step = index + 1;
   steps.forEach((step, i) => {
     step.setAttribute('aria-pressed', i === index);
-    captions.children[i].hidden = i !== index;
+    captions.children[i].setAttribute('aria-hidden', i !== index);
+    screens[i].hidden = i !== index;
   });
-  screens[0].hidden = index === 2;
-  screens[1].hidden = index !== 2;
 }
 
 function pause() {
@@ -39,6 +38,7 @@ function play() {
 }
 
 steps.forEach((step, i) => step.addEventListener('click', () => { pause(); show(i); }));
+screens.forEach(screen => screen.addEventListener('focus', pause));
 playback.addEventListener('click', () => timer ? pause() : play());
 document.querySelector('.tour-link').addEventListener('click', () => {
   show(0);
