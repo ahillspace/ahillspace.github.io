@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fifteen metrics for a 15-minute demo | ahillspace</title>
-  <meta name="description" content="I started building Pulse Metric Studio to save myself some clicking. I wound up writing a demo data generator, too.">
+  <title>Why I built Pulse Metric Studio | ahillspace</title>
+  <meta name="description" content="Originally, I just wanted a way to build Tableau Pulse metrics in bulk.">
   <link rel="icon" type="image/svg+xml" href="../../assets/mark.svg">
   <link rel="preload" as="font" type="font/woff2" href="../../assets/newsreader.woff2" crossorigin>
   <link rel="stylesheet" href="../../assets/style.css">
 <link rel="canonical" href="https://ahillspace.com/writing/why-i-built-pulse-metric-studio/">
-<meta name="content-revision" content="898c7d0dbaef32fd1934096d538bd121e9277484d3cccc92c4333700eca88764">
+<meta name="content-revision" content="e78377714d28bc058f05a2e3c8fb6b6ee06793e15745fe41fe45c824b43c3779">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://ahillspace.com/writing/why-i-built-pulse-metric-studio/">
-<meta property="og:title" content="Fifteen metrics for a 15-minute demo">
-<meta property="og:description" content="I started building Pulse Metric Studio to save myself some clicking. I wound up writing a demo data generator, too.">
+<meta property="og:title" content="Why I built Pulse Metric Studio">
+<meta property="og:description" content="Originally, I just wanted a way to build Tableau Pulse metrics in bulk.">
 <meta property="og:image" content="https://ahillspace.com/assets/shared/portrait.webp">
 <link rel="alternate" type="application/rss+xml" title="Writing by Andrew Hill" href="../../feed.xml">
 </head>
@@ -40,60 +40,49 @@
       <a class="back" href="../../#writing"><svg class="arrow left" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75">
     <path d="M3 12h17m-7-7 7 7-7 7"/>
   </svg> Writing</a>
-      <h1>Fifteen metrics for a 15-minute demo</h1>
-      <p class="summary">I started building Pulse Metric Studio to save myself some clicking. I wound up writing a demo data generator, too.</p>
+      <h1>Why I built Pulse Metric Studio</h1>
+      <p class="summary">Originally, I just wanted a way to build Tableau Pulse metrics in bulk.</p>
       <p class="credit"><time datetime="2026-12-19">Dec 19, 2026</time> · By Andrew Hill</p>
-      <div class="prose"><p>When Tableau Pulse first came out, one of the things we’d show a customer was the <a href="https://help.tableau.com/current/online/en-us/pulse_explore_metrics.htm">digest</a> they’d get in their inbox with an update on the metrics they followed.</p>
-<p>To put that email together, those of us in Solutions Engineering had to magic up some data for the customer and then build out ten or fifteen metrics, one at a time.
-All for a demo that might last fifteen minutes.</p>
-<p>It was part of the job, and it was pretty time-consuming.
-Originally, all I wanted to do was build the fifteen metrics at once.</p>
-<p>Then I got to thinking about how we decide which fifteen to build.
-By the time I’m putting a demo together, I’ve usually had a few conversations with the customer.
+      <div class="prose"><p>When Tableau Pulse first came out, those of us in Solutions Engineering would demo it live for customers in Tableau Cloud.
+We’d have to magic up some data for each customer and then go in and build out the metrics we wanted to show them, one at a time.</p>
+<p>It was part of the job, and it was time-consuming.
+That’s what I was trying to fix when I started working on <a href="../../projects/pulse-metric-studio/">Pulse Metric Studio</a>.</p>
+<p>By the time I get around to putting a demo together, I’ve usually had a few conversations with the customer.
 I know who’s going to be in the room and what they’re interested in.
-So I started giving an agent that context and asking it what ought to be in <em>their</em> digest.</p>
-<p>That worked pretty well.
-Then I’d go to build the metrics and find out my demo data didn’t support them.</p>
-<p>Say I want to show you how long it takes to ship an order.
-I can give you a million orders, but if the only date I put in there was the order date, I can’t tell you how long it took to ship a single one of them.</p>
-<p>So I turned it around.
-Figure out what I want to show the customer first, then magic up the data to support it.</p>
-<p>Which is how I ended up writing a full-blown demo data generator for Tableau.
+I realized I could give an agent the context from those conversations and have it suggest a set of metrics for that audience.</p>
+<p>The problem was that my demo data didn’t support some of the metrics the agent came back with.
+So I ended up building a full-blown demo data generator for Tableau.
 We’ve been using it ever since.</p>
-<h2>I still want to be able to click</h2>
-<p>Once I’ve published that data to Tableau Cloud, I can open <a href="../../projects/pulse-metric-studio/">Pulse Metric Studio</a>, pick the data source and tell the agent who I’m doing the demo for.
-It’ll pick the measures, figure out how to aggregate them and even take a stab at naming and formatting everything.</p>
-<p>I can go back and forth with it until I get what I want.
-But if all I want to do is change “Total Sales” to “Revenue,” I can type “Revenue” in the box a whole lot faster than I can explain that to an agent.</p>
+<p>In Pulse Metric Studio, you can connect to a published data source on Tableau Cloud and tell the agent what you’re interested in.
+Or you can just tell it who the audience is.
+It’ll suggest metrics and pick the aggregation and number format for each one.</p>
+<p>You can go back and forth with the agent until you get what you want, or you can edit any of those metrics by hand.
+You can also build the whole set yourself without setting up an agent.</p>
 <p><a href="../../assets/shared/pulse-metric-studio-author.webp"><img src="../../assets/shared/pulse-metric-studio-author.webp" width="1485" height="878" loading="lazy" alt="Enlarge the Pulse Metric Studio editor showing Total Sales, Total Profit and Units Sold in the Sample Superstore data source." /></a></p>
-<p>Now I go back to the agent and ask it to add another metric.
-If all it has to go on is our conversation, that first metric is still called “Total Sales.”
-I never told it I’d changed the name.</p>
-<p>So every time you send a message, my app sends along what’s on the board right then.
-The agent sees “Revenue” and a flag that says I edited the name by hand.
-The instructions are pretty simple.
-Leave it alone unless I ask you to change it.</p>
-<h2>What the agent actually gets</h2>
-<p>One of the side effects of generating your own demo data is that you tend to want to use it about five seconds after you publish it.
-There can be a lag before a new data source shows up in Tableau’s Metadata API.
-That’s why I use the VizQL Data Service to get the fields and keep the Metadata API as a fallback.</p>
-<p>The app sends the agent the field names, data types and formulas for calculated fields.
-It doesn’t send the underlying rows along with the prompt.
-If you’ve given a local agent tools that can query Tableau, it can still use those tools on its own.</p>
-<p>I don’t have to teach the agent how to make a Tableau API call.
-It sends back the changes it wants to make to the board as JSON.
-You review them, make whatever other edits you want and, when you’re ready, hit Publish.
-My code takes care of the Tableau calls using your personal access token, so your usual Tableau permissions apply.</p>
-<h2>The next fifteen</h2>
-<p>Say you’ve got fifteen metrics set up for one team and another team wants the same fifteen, filtered to their region.
-In Metric Manager you can see who’s following each metric.
-You can select the whole set, create what I call <em>variants</em> for the other region and add the second team as followers.
-For me, that’s a two-minute exercise.</p>
-<p>You can also just follow them yourself.
-Or you can choose “No follow,” in which case you’ve created fifteen Pulse metrics out there in the ether.</p>
-<p>And if all you wanted to do was build fifteen metrics at once, you can do that without ever setting up an agent.
-That was the whole idea in the first place.</p>
-<p>As usual, <a href="https://github.com/ahillspace/pulse-metric-studio#install">Pulse Metric Studio is free and open source</a>.</p>
+<p>If I go in and change an aggregation by hand, there’s nothing in my conversation with the agent to tell it I’ve done that.
+And the next time I ask it to change something else, I’d like it to leave my aggregation alone.</p>
+<p>So I decided that whatever’s on the board is the current state of the draft.
+Every time you send a message, the app passes along what’s on the board at that point.
+I flag the fields you’ve edited by hand so the agent knows to change them only if you specifically ask it to.</p>
+<p>The agent also gets the metadata from your published data source, including the field names and the formulas for calculated fields.
+The app leaves the underlying rows out of the prompt.
+If you use a local agent with its own tools for querying Tableau, it can still use those tools.</p>
+<p>I use Tableau’s VizQL Data Service to get the field information and keep the Metadata API as a fallback.
+There can be a lag between when you publish a data source and when you can query it through the Metadata API.
+When I’ve just generated a bunch of demo data, I want to use it as soon as I publish it.</p>
+<p>The agent sends the proposed changes back to my app as JSON.
+You can review them and keep editing.
+When you hit Publish, the app translates the metric definitions into the API calls to Tableau.
+It uses your personal access token, so your Tableau permissions apply.</p>
+<p>Once you’ve published the metrics, you can see who’s following each one in Metric Manager.
+You can also fork a whole set of metrics at once.
+I call those forks <em>variants</em> in the app.</p>
+<p>Say you’ve built out fifteen metrics for one team and another team needs the same set with different filters.
+You can select the whole set, create the variants and add the second team as followers.
+For me, that’s a two-minute exercise.
+Doing it by hand in Tableau takes quite a bit of clicking.</p>
+<p>As usual, it’s free.
+<a href="https://github.com/ahillspace/pulse-metric-studio#install">Pulse Metric Studio is on GitHub</a>.</p>
 </div>
     </article></main>
   <footer class="wrap">
