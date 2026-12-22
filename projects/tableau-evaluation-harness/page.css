@@ -1,0 +1,23 @@
+:root {
+  --color-paper: #fffbf8;
+  --color-paper-2: #f9ece8;
+  --color-ink: #321527;
+  --color-ink-2: #5e3943;
+  --color-muted: #79565e;
+  --color-accent: #9a1645;
+  --color-accent-ink: #fff;
+  --color-focus: #99113e;
+  --color-rule: #dfc7c5;
+  --action-hover: #751035;
+}
+.art { width: 91%; }
+.primary:hover svg { transform: translate(2px, -2px); }
+.setup a, .related a { font-weight: 660; color: var(--color-accent); }
+.setup a:hover, .related a:hover { color: var(--action-hover); text-decoration-thickness: 2px; }
+.setup p:last-child, .split .related:not(.lead) { margin-top: 1.25rem; }
+code { font-family: ui-monospace, Consolas, monospace; font-size: .92em; overflow-wrap: anywhere; }
+pre { margin: 1.35rem 0; padding: 1.25rem 1.6rem; font-size: 1.16rem; line-height: 1.7; background: var(--color-ink); color: #ffede7; border-radius: 12px; }
+pre ::selection { background: #ffcea7; color: var(--color-ink); }
+@media (max-width: 740px) {
+  .intro .art { width: min(72%, 22rem); margin-block: 1.25rem .8rem; }
+}

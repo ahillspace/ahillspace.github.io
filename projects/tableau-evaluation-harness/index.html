@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tableau Evaluation Harness | Test agents with Tableau MCP</title>
+  <meta name="description" content="Compare agent answers against expected values, inspect Tableau MCP tool calls, and rescore saved answers without running the agent again.">
+  <meta name="theme-color" content="#fffbf8">
+  <link rel="canonical" href="https://ahillspace.com/projects/tableau-evaluation-harness/">
+  <meta property="og:url" content="https://ahillspace.com/projects/tableau-evaluation-harness/">
+  <meta property="og:title" content="Tableau Evaluation Harness | Test agents with Tableau MCP">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="Compare agent answers against expected values, inspect Tableau MCP tool calls, and rescore saved answers without running the agent again.">
+  <meta property="og:image" content="https://ahillspace.com/projects/tableau-evaluation-harness/plates.webp">
+  <meta property="og:image:alt" content="Three stacked plates with a check mark on the top plate.">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff2" href="../../assets/pulse/hanken-grotesk.woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/product-base.css">
+  <link rel="stylesheet" href="../../assets/project-guide.css">
+  <link rel="stylesheet" href="page.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar container">
+    <a class="home-link" href="../../#projects">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg>
+      Back to ahillspace
+    </a>
+    <a class="brand" href="#top"><img width="38" height="38" alt="" src="mark.svg">Tableau Evaluation Harness</a>
+    <nav aria-label="Project">
+      <a href="#setup">Setup</a>
+      <a href="#run">Evaluation</a>
+      <a href="#results">Results</a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="intro container" aria-labelledby="title">
+      <div class="offer">
+        <h1 id="title">Test agents with<br><span>Tableau MCP</span></h1>
+        <p class="lead">Run the same questions across models, prompts, and tools. Compare answers with expected values and inspect the tool calls behind each answer.</p>
+        <div class="actions">
+          <a class="primary" href="https://github.com/ahillspace/agent-evaluation-harness">View on GitHub
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          </a>
+          <a class="secondary" href="#setup">Set up locally</a>
+        </div>
+      </div>
+      <img class="art" src="plates.webp" width="1254" height="1254" fetchpriority="high" alt="Three stacked plates with a check mark on the top plate.">
+    </section>
+
+    <section class="band" id="setup" aria-labelledby="setup-title">
+      <div class="container split">
+        <div>
+          <h2 id="setup-title">Set up the harness</h2>
+          <p class="lead">The web app and command-line interface (CLI) use the same local engine and saved runs.</p>
+        </div>
+        <div class="setup">
+          <h3>Start the local workspace</h3>
+          <p>Install Node.js 22.13.0 or later and npm. Clone the public <a href="https://github.com/ahillspace/agent-evaluation-harness">Agent Evaluation Harness repository</a>. From the repository root, run these commands.</p>
+          <pre><code>npm install
+npm run build
+npm start</code></pre>
+          <p>Open <code>http://127.0.0.1:4381</code> in your browser. In <strong>Settings</strong>, configure your Tableau connection.</p>
+          <p>If you use a local agent CLI, install it separately and sign in through the CLI or configure a provider connection in <strong>Settings</strong>. For Amazon Bedrock, use a saved connection.</p>
+          <p><a href="https://github.com/ahillspace/agent-evaluation-harness/blob/main/docs/configuration-guide.md">Configuration guide</a> · <a href="https://github.com/ahillspace/agent-evaluation-harness/blob/main/docs/cli.md">CLI reference</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container split" id="run" aria-labelledby="run-title">
+      <div>
+        <h2 id="run-title">Run an evaluation</h2>
+        <p class="lead">Use Tableau Model Context Protocol (MCP) tools to give the agent access to your Tableau data.</p>
+        <p class="related"><a href="https://www.tableau.com/blog/deploying-agents-tableau-mcp-best-practices">Deploying Agents with Tableau MCP</a> on the Tableau Blog</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>Define the expected answers</h3>
+          <p>In <strong>Question banks</strong>, add questions, context, and expected values. The harness keeps the expected values hidden from the agent.</p>
+        </li>
+        <li>
+          <h3>Select the tools</h3>
+          <p>In <strong>Run</strong>, choose the agent, question bank, and Tableau connection. Select the tools the agent needs. If you leave the selection empty, the agent receives no Tableau tools.</p>
+        </li>
+        <li>
+          <h3>Inspect the answers</h3>
+          <p>Start the run. In <strong>Observe</strong>, review the answers, tool activity, and errors for each question. Open <strong>Results</strong> to compare runs.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="band" id="results" aria-labelledby="results-title">
+      <div class="container split">
+        <div>
+          <h2 id="results-title">Interpret the results</h2>
+          <p class="lead">Each run preserves the questions, agent configuration, scoring rules, and limits. Data in a live Tableau source can change between runs.</p>
+        </div>
+        <div class="topics">
+          <details open>
+            <summary>Accuracy and coverage</summary>
+            <p>Accuracy is the number of correct answers divided by the number of answers graded correct or incorrect. Check coverage and execution failures separately to see which questions the score excludes.</p>
+          </details>
+          <details>
+            <summary>Scoring saved answers</summary>
+            <p>Select <strong>Score saved answers</strong> to apply new rules without running the agent again. Deterministic rules require no model calls. Model judges can incur provider charges.</p>
+          </details>
+          <details>
+            <summary>Data and credentials</summary>
+            <p>The harness stores answers and traces in the local workspace. Configured providers and external agents receive requests over the network. Treat traces and exports as sensitive data.</p>
+            <p>Store credentials in <strong>Settings</strong>. Configuration exports replace credentials with placeholders and omit the question bank and expected answers.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="container">
+    <a class="brand" href="#top"><img src="mark.svg" alt="" width="31" height="31">Tableau Evaluation Harness</a>
+    <a href="../../#projects">More projects</a>
+    <a href="#top">Back to top</a>
+  </footer>
+</body>
+</html>

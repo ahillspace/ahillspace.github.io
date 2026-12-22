@@ -3,19 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>muma-smps | Social publishing across multiple accounts</title>
-  <meta name="description" content="Tailor one release for multiple social accounts, schedule each post and follow up on replies. muma-smps is in active development. Invitations are by request only.">
+  <title>muma-smps | Schedule posts across social accounts</title>
+  <meta name="description" content="Prepare, review, and schedule posts for multiple social accounts from the browser, CLI, or MCP server. muma-smps is in active development. Access is currently closed.">
   <meta name="theme-color" content="#f6f8fc">
   <link rel="canonical" href="https://ahillspace.com/projects/muma-smps/">
   <meta property="og:url" content="https://ahillspace.com/projects/muma-smps/">
-  <meta property="og:title" content="muma-smps | One release. Many accounts.">
+  <meta property="og:title" content="muma-smps | Schedule posts across social accounts">
   <meta property="og:type" content="website">
-  <meta property="og:description" content="Write once, tailor each social post and track delivery. In active development, with invitations by request only.">
+  <meta property="og:description" content="Prepare, review, and schedule posts for multiple social accounts from the browser, CLI, or MCP server. muma-smps is in active development. Access is currently closed.">
   <meta property="og:image" content="https://ahillspace.com/projects/muma-smps/flight.webp">
-  <meta property="og:image:alt" content="Three folded paper planes taking different paths from one point.">
+  <meta property="og:image:alt" content="Three folded paper planes follow different paths from one point.">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" href="../../assets/pulse/hanken-grotesk.woff2" crossorigin>
   <link rel="stylesheet" href="../../assets/product-base.css">
+  <link rel="stylesheet" href="../../assets/project-guide.css">
   <link rel="stylesheet" href="page.css">
 </head>
 <body id="top">
@@ -26,106 +27,72 @@
       Back to ahillspace
     </a>
     <a class="brand" href="#top"><img width="38" height="38" alt="" src="mark.svg">muma-smps</a>
-    <nav aria-label="Product">
-      <a href="#example">How it works</a>
-      <a href="#questions">Questions</a>
-      <a href="#access">Early access</a>
+    <nav aria-label="Project">
+      <a href="#workflow">Workflow</a>
+      <a href="#delivery">Delivery</a>
     </nav>
   </header>
   <main id="main" tabindex="-1">
-    <section class="intro container" aria-labelledby="promise">
+    <section class="intro container" aria-labelledby="title">
       <div class="offer">
-        <h1 id="promise">One release.<br><span>Many accounts.</span></h1>
-        <p class="lead">Draft a social post once. Tailor the words, media and timing for each account, then see what went live and what needs your attention.</p>
+        <h1 id="title">Schedule posts<br><span>across accounts</span></h1>
+        <p class="lead">Use muma-smps to write a release, customize each post, and track delivery for each account.</p>
+        <p class="availability"><strong>In active development.</strong> Access is currently closed.</p>
         <div class="actions">
-          <a class="primary" href="https://www.linkedin.com/in/tableau-andrew-hill/" aria-label="Request an invite on LinkedIn">
-            Request an invite
-            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
-          </a>
-          <a class="example-link" href="#example">See an example
+          <a class="primary" href="#workflow">View the publishing workflow
             <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>
           </a>
         </div>
-        <p class="availability"><strong>In active development.</strong> Invitations are by request only.</p>
       </div>
-      <img class="flight" src="flight.webp" width="1254" height="1254" fetchpriority="high" alt="">
+      <img class="art" src="flight.webp" width="1254" height="1254" fetchpriority="high" alt="Three folded paper planes follow different paths from one point.">
     </section>
 
-    <section id="example" aria-labelledby="tour-title">
+    <section class="band" id="workflow" aria-labelledby="workflow-title">
       <div class="container split">
         <div>
-          <h2 id="tour-title">The same news, in three voices.</h2>
-          <p class="lead">Imagine you’re opening an observatory for the night. You have one announcement, two social posts and a video to share.</p>
-          <p>Choose a destination to compare the copy and see how each post gets delivered.</p>
+          <h2 id="workflow-title">Publishing workflow</h2>
+          <p class="lead">The browser, command-line interface (CLI), and Model Context Protocol (MCP) server share a local workspace.</p>
         </div>
-        <div class="sheet">
-          <div class="release">
-            <div>
-              <h3>Open night at the observatory</h3>
-              <p>Sample release</p>
-            </div>
-            <img src="../../assets/observatory.webp" width="960" height="640" loading="lazy" alt="">
-          </div>
-          <fieldset>
-            <legend class="visually-hidden">Choose a destination to see the sample post</legend>
-            <input class="visually-hidden" type="radio" name="network" id="bluesky" aria-controls="sky-post" checked>
-            <label for="bluesky">Bluesky</label>
-            <input class="visually-hidden" type="radio" name="network" id="mastodon" aria-controls="mastodon-post">
-            <label for="mastodon">Mastodon</label>
-            <input class="visually-hidden" type="radio" name="network" id="tiktok" aria-controls="video-post">
-            <label for="tiktok">TikTok</label>
-            <div class="posts" aria-live="polite" aria-atomic="true">
-              <article id="sky-post" aria-label="Sample Bluesky post">
-                <p>Have you ever seen Saturn’s rings through a telescope? Come up to the observatory this Friday. Doors open at 8. Bring a sweater!</p>
-                <div><strong>Published</strong> Thursday, 9:00 am</div>
-              </article>
-              <article id="mastodon-post" aria-label="Sample Mastodon post">
-                <p>Friday is open night at the observatory. We’ll start with Saturn at 8 pm. Step-free access is available through the east entrance. #Astronomy</p>
-                <div><strong>Scheduled</strong> Friday, 10:00 am</div>
-              </article>
-              <article id="video-post" aria-label="Sample TikTok caption">
-                <p>From the parking lot to the rings of Saturn in 15 seconds. Come see for yourself tonight at 8!</p>
-                <div><strong>Manual upload</strong> Video and caption ready for TikTok Studio</div>
-              </article>
-            </div>
-          </fieldset>
-        </div>
+        <ol class="steps">
+          <li>
+            <h3>Choose accounts</h3>
+            <p>Add multiple accounts on the same network. Set a time zone and weekly posting schedule for each account.</p>
+          </li>
+          <li>
+            <h3>Prepare and review each post</h3>
+            <p>Customize the text, media, and delivery time for each destination. Approve the release to add it to the queue. If you edit a post, review it again.</p>
+          </li>
+          <li>
+            <h3>Track delivery</h3>
+            <p>The queue records a separate result for each post. If one fails, you can retry it without resending the others.</p>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <section class="container split" id="questions" aria-labelledby="faq-title">
-      <h2 id="faq-title">Before you request an invite</h2>
-      <div class="answers">
+    <section class="container split" id="delivery" aria-labelledby="delivery-title">
+      <div>
+        <h2 id="delivery-title">Delivery and replies</h2>
+        <p class="lead">Keep the local publishing worker running to send scheduled posts. You can close the browser.</p>
+      </div>
+      <div class="topics">
         <details open>
-          <summary>Can I use two accounts on the same network?</summary>
-          <p>Yes. For example, you can give your personal profile and a project account different versions of the same announcement. Check each preview and posting time before you approve the release.</p>
+          <summary>Direct publishing</summary>
+          <p>Mastodon and Bluesky accept text and links. LinkedIn profiles, Facebook Pages, Instagram professional accounts, and Threads require separate provider setup and permissions.</p>
         </details>
         <details>
-          <summary>Which posts go out automatically?</summary>
-          <p>Mastodon and Bluesky support direct posting after you connect. LinkedIn, Facebook Pages and Instagram professional accounts depend on provider setup and permissions. The local publishing worker needs to be running at delivery time.</p>
-          <p>For X, Reddit, TikTok and Substack Notes, the queue holds the post until you finish on the network. TikTok also lets you keep the video on your computer until you upload it.</p>
+          <summary>Manual publishing</summary>
+          <p>For X, Reddit, TikTok, and Substack Notes, open the network from the queue and publish there. Then record the post URL in muma-smps.</p>
+          <p>For TikTok, you can keep the video on your computer and upload it with the prepared caption in TikTok Studio.</p>
         </details>
         <details>
-          <summary>What happens if one post fails?</summary>
-          <p>Each destination gets its own result. You can reconnect an account and retry a failed post separately. If the network didn’t confirm delivery, check it there first to avoid posting twice.</p>
-          <p>For networks that support replies, open a published post’s conversation in the inbox and answer from there.</p>
+          <summary>Failed or unconfirmed posts</summary>
+          <p>If a connection expires, reconnect the original account and retry the failed post. If the network didn’t confirm delivery, check the account before retrying to avoid duplicates.</p>
         </details>
         <details>
-          <summary>Can an agent help me publish?</summary>
-          <p>Yes. The browser, command line and MCP server share one local workspace. An agent can prepare variations and a schedule for you to review. You can check the exact posts before anything enters the queue.</p>
+          <summary>Replies and engagement</summary>
+          <p>On supported networks, select <strong>Sync replies</strong> to load the conversation for a published post. Use <strong>Insights</strong> to check engagement counts and review saved replies.</p>
         </details>
-      </div>
-    </section>
-
-    <section id="access" aria-labelledby="access-title">
-      <div class="container">
-        <div>
-          <h2 id="access-title">Request an invite</h2>
-          <p>muma-smps is actively being developed. Invitations are available by request only. Send a LinkedIn message mentioning muma-smps and the accounts you’d like to manage.</p>
-        </div>
-        <a class="primary" href="https://www.linkedin.com/in/tableau-andrew-hill/">Message me on LinkedIn
-          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
-        </a>
       </div>
     </section>
   </main>
