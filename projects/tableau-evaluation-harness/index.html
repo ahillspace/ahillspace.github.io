@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tableau Evaluation Harness | Test agents with Tableau MCP</title>
-  <meta name="description" content="Compare agent answers against expected values, inspect Tableau MCP tool calls, and rescore saved answers without running the agent again.">
+  <meta name="description" content="Evaluate Tableau MCP agents, inspect tool calls, and use autoresearch to test configuration changes against a fixed set of questions.">
   <meta name="theme-color" content="#fffbf8">
   <link rel="canonical" href="https://ahillspace.com/projects/tableau-evaluation-harness/">
   <meta property="og:url" content="https://ahillspace.com/projects/tableau-evaluation-harness/">
   <meta property="og:title" content="Tableau Evaluation Harness | Test agents with Tableau MCP">
   <meta property="og:type" content="website">
-  <meta property="og:description" content="Compare agent answers against expected values, inspect Tableau MCP tool calls, and rescore saved answers without running the agent again.">
+  <meta property="og:description" content="Evaluate Tableau MCP agents, inspect tool calls, and use autoresearch to test configuration changes against a fixed set of questions.">
   <meta property="og:image" content="https://ahillspace.com/projects/tableau-evaluation-harness/plates.webp">
   <meta property="og:image:alt" content="Three stacked plates with a check mark on the top plate.">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
@@ -30,6 +30,7 @@
     <nav aria-label="Project">
       <a href="#setup">Setup</a>
       <a href="#run">Evaluation</a>
+      <a href="#autoresearch">Autoresearch</a>
       <a href="#results">Results</a>
     </nav>
   </header>
@@ -37,7 +38,7 @@
     <section class="intro container" aria-labelledby="title">
       <div class="offer">
         <h1 id="title">Test agents with<br><span>Tableau MCP</span></h1>
-        <p class="lead">Run the same questions across models, prompts, and tools. Compare answers with expected values and inspect the tool calls behind each answer.</p>
+        <p class="lead">Check answers against expected values and inspect tool calls. Use autoresearch to test changes to prompts, models, and tools against the same questions.</p>
         <div class="actions">
           <a class="primary" href="https://github.com/ahillspace/agent-evaluation-harness">View on GitHub
             <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
@@ -89,7 +90,38 @@ npm start</code></pre>
       </ol>
     </section>
 
-    <section class="band" id="results" aria-labelledby="results-title">
+    <section class="band" id="autoresearch" aria-labelledby="research-title">
+      <div class="container split">
+        <div>
+          <h2 id="research-title">Run autoresearch</h2>
+          <p class="lead">Use autoresearch when the next change depends on the last result. A researcher agent inspects the baseline, proposes changes, and reviews each candidate run.</p>
+          <p class="related"><a href="https://github.com/ahillspace/agent-evaluation-harness/blob/main/docs/configuration-guide.md#run-bounded-research">Configure autoresearch</a></p>
+          <h3>Control a session from the CLI</h3>
+          <p>An agent can delegate the search to the harness with <code>research.launch</code>. Use <code>research.get</code> to check progress, <code>research.turn</code> to inspect a decision, and <code>research.control</code> to pause or resume.</p>
+          <p><a href="https://github.com/ahillspace/agent-evaluation-harness/blob/main/docs/cli.md#automate-research">Research CLI reference</a></p>
+        </div>
+        <ol class="steps">
+          <li>
+            <h3>Choose what can change</h3>
+            <p>For a managed agent, open <strong>Research</strong> in the run setup and select <strong>Enable autoresearch</strong>. Choose a researcher model and a selection metric.</p>
+            <p>Expand <strong>Advanced research limits and objectives</strong>. In <strong>Mutation space and objective configuration</strong>, specify which prompts, models, settings, or tools can change. Set priorities for accuracy, token use, or elapsed time.</p>
+          </li>
+          <li>
+            <h3>Set limits and start the session</h3>
+            <p>Set a time limit for the entire session and a candidate limit for runs after the baseline. Select <strong>Allow researcher to stop early</strong> to let the researcher end the search before it reaches a limit.</p>
+            <p>You can also set token and cost budgets in the advanced settings. The harness checks these limits between calls. An active call can exceed them.</p>
+            <p>Select <strong>Start research</strong>. The harness evaluates each candidate with the same questions, repetitions, and grading rules.</p>
+          </li>
+          <li>
+            <h3>Review the retained configuration</h3>
+            <p>For selection, the harness divides correct answers by the fixed number of eligible questions across all repetitions. Failed questions still count toward that total. A candidate can replace the retained run only if it matches or improves both the score and grading coverage.</p>
+            <p>In <strong>Observe</strong>, inspect the proposed changes and the decisions the harness accepted. Open the retained run and select <strong>Reuse configuration</strong> to review its settings before another run.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="results" aria-labelledby="results-title">
       <div class="container split">
         <div>
           <h2 id="results-title">Interpret the results</h2>
